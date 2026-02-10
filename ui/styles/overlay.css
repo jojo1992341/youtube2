@@ -1,0 +1,9 @@
+#ytalp-root { position: fixed; inset: 0; z-index: 999999; pointer-events: none; font-family: Arial,sans-serif; }
+.ytalp-toast { margin: 8px; padding: 10px 14px; border-radius: 6px; color: #fff; width: fit-content; pointer-events: auto; }
+.ytalp-success { background: #2e7d32; }
+.ytalp-error { background: #c62828; }
+.ytalp-info { background: #1565c0; }
+.ytalp-modal { position: absolute; inset: 0; display:flex; justify-content:center; align-items:center; background: rgba(0,0,0,.35); pointer-events:auto; }
+.ytalp-card { background:#fff; color:#111; min-width: 360px; max-width: 520px; border-radius:8px; padding:16px; }
+.ytalp-actions { display:flex; gap:8px; margin-top:10px; }
+.ytalp-actions button { padding:8px 12px; }
