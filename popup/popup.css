@@ -1,0 +1,6 @@
+body{font-family:Arial,sans-serif;width:360px;padding:10px;background:#111;color:#fff}
+section{border:1px solid #333;border-radius:8px;padding:8px;margin:8px 0}
+label{display:block;margin:6px 0}
+input,select,button,textarea{width:100%;box-sizing:border-box;margin-top:3px}
+button{background:#272727;color:#fff;border:1px solid #444;border-radius:6px;padding:6px;cursor:pointer}
+ul{max-height:120px;overflow:auto;padding-left:16px}

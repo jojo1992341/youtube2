@@ -1,0 +1,9 @@
+.ytalp-root { position: fixed; inset: 0; font-family: Arial, sans-serif; }
+.ytalp-toast { pointer-events: auto; position: fixed; top: 20px; right: 20px; background: #222; color: #fff; padding: 10px 12px; border-radius: 8px; margin-top: 8px; }
+.ytalp-toast.success { background: #2e7d32; }
+.ytalp-toast.error { background: #c62828; }
+.ytalp-modal-backdrop { pointer-events: auto; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+.ytalp-modal { background: #fff; color: #111; width: 420px; max-width: 95vw; padding: 16px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.ytalp-modal .actions { display: flex; gap: 8px; margin-top: 12px; }
+.ytalp-modal button { border: 0; border-radius: 8px; background: #111; color: #fff; padding: 8px 10px; cursor: pointer; }
+.ytalp-picker-banner { pointer-events: auto; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); background: #0d47a1; color: #fff; padding: 8px 10px; border-radius: 6px; }

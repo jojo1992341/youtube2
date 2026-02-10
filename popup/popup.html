@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>YouTube Auto-Like Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>YouTube Auto-Like Pro</h1>
+  <section>
+    <label><input id="enabled" type="checkbox" /> Extension activée</label>
+    <label>Délai base (s) <input id="delayBase" type="number" min="0" max="600" /></label>
+    <label>Variation (%) <input id="delayVariation" type="number" min="0" max="100" /></label>
+    <button id="saveConfig">💾 Sauver config</button>
+  </section>
+
+  <section>
+    <h2>🤖 IA</h2>
+    <label><input id="aiEnabled" type="checkbox" /> Activer IA</label>
+    <label>Provider
+      <select id="provider"><option value="openrouter">OpenRouter</option><option value="groq">Groq</option></select>
+    </label>
+    <label>Clé API <input id="apiKey" type="password" /></label>
+    <label>Modèle <select id="model"></select></label>
+    <button id="fetchModels">↻ Rafraîchir modèles</button>
+    <button id="saveAi">💾 Sauver IA</button>
+  </section>
+
+  <section>
+    <h2>📊 Stats</h2>
+    <canvas id="donut" width="130" height="130"></canvas>
+    <p id="statsText"></p>
+    <button id="resetStats">↻ Reset stats</button>
+    <ul id="history"></ul>
+  </section>
+
+  <section>
+    <h2>🔍 Diagnostic</h2>
+    <button id="runDiagnostic">Vérifier</button>
+    <pre id="diagnostic"></pre>
+    <button id="startCalibration">🔧 Lancer calibration</button>
+  </section>
+
+  <section>
+    <h2>📦 Import/Export</h2>
+    <button id="exportConfig">⬇ Exporter</button>
+    <input id="importFile" type="file" accept="application/json" />
+    <button id="importConfig">⬆ Importer</button>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
