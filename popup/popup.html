@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Auto-Like Pro</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1>YouTube Auto-Like Pro</h1>
+
+      <section>
+        <h2>Configuration</h2>
+        <label><input id="enabled" type="checkbox" checked /> Activer l'extension</label>
+        <label>Délai base (0-600s) <input id="delayBase" type="number" min="0" max="600" /></label>
+        <label>Variation (0-100%) <input id="delayVariation" type="number" min="0" max="100" /></label>
+        <label>Whitelist (@chaine, séparées par virgules)
+          <textarea id="whitelist" rows="2"></textarea>
+        </label>
+        <label>Blacklist (@chaine, séparées par virgules)
+          <textarea id="blacklist" rows="2"></textarea>
+        </label>
+        <button id="saveConfig">💾 Sauver config</button>
+      </section>
+
+      <section>
+        <h2>IA</h2>
+        <label><input id="aiEnabled" type="checkbox" /> Activer commentaires IA</label>
+        <label>Provider
+          <select id="provider"><option value="openrouter">OpenRouter</option><option value="groq">Groq</option></select>
+        </label>
+        <label>OpenRouter API Key <input id="openrouterApiKey" type="password" /></label>
+        <label>Groq API Key <input id="groqApiKey" type="password" /></label>
+        <label>Modèle
+          <select id="model"></select>
+        </label>
+        <label>Prompt personnalisé <textarea id="customPrompt" rows="2"></textarea></label>
+        <div class="row">
+          <button id="refreshModels">↻ Rafraîchir modèles</button>
+          <button id="saveAiConfig">💾 Sauver IA</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Stats</h2>
+        <pre id="stats"></pre>
+        <button id="resetStats">↻ Reset stats</button>
+      </section>
+
+      <section>
+        <h2>Diagnostic</h2>
+        <button id="runDiagnostic">🔍 Vérifier</button>
+        <pre id="diagnostic"></pre>
+      </section>
+
+      <section>
+        <h2>Import / Export</h2>
+        <button id="exportConfig">⬇ Export JSON</button>
+        <input id="importFile" type="file" accept="application/json" />
+      </section>
+
+      <p id="status"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

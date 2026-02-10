@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto-Like Pro",
+  "version": "5.0.0",
+  "description": "Automatise intelligemment les likes YouTube et propose des commentaires IA contextuels.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "https://openrouter.ai/*",
+    "https://api.groq.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["loader.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content/*", "ui/*", "shared/*", "ui/styles/*"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}
