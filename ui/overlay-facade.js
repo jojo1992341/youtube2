@@ -1,84 +1,124 @@
+function createElement(tag, { className, text, attrs } = {}) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (typeof text === 'string') el.textContent = text;
+  if (attrs) {
+    Object.entries(attrs).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) el.setAttribute(key, String(value));
+    });
+  }
+  return el;
+}
+
 export class UIOverlayFacade {
   constructor() {
     this.host = document.createElement('div');
     this.host.id = 'yt-alp-overlay-host';
     this.shadow = this.host.attachShadow({ mode: 'open' });
-    this.shadow.innerHTML = `
-      <style>${styles}</style>
-      <div id="toasts"></div>
-      <div id="modal"></div>
-    `;
+
+    const style = createElement('style');
+    style.textContent = styles;
+    this.toasts = createElement('div', { attrs: { id: 'toasts' } });
+    this.modal = createElement('div', { attrs: { id: 'modal' } });
+
+    this.shadow.append(style, this.toasts, this.modal);
     document.documentElement.appendChild(this.host);
   }
 
   toast(message, type = 'info', duration = 3500) {
-    const container = this.shadow.getElementById('toasts');
-    const el = document.createElement('div');
-    el.className = `toast ${type}`;
-    el.textContent = message;
-    container.appendChild(el);
-    setTimeout(() => el.remove(), duration);
+    const el = createElement('div', { className: `toast ${type}`, text: message });
+    this.toasts.appendChild(el);
+    window.setTimeout(() => el.remove(), duration);
+  }
+
+  clearModal() {
+    this.modal.replaceChildren();
   }
 
   showConsent(channelName) {
     return new Promise((resolve) => {
-      const modal = this.shadow.getElementById('modal');
-      modal.innerHTML = `
-        <div class="backdrop">
-          <div class="panel">
-            <h3>Chaîne détectée : ${channelName}</h3>
-            <p>Que voulez-vous faire pour cette vidéo ?</p>
-            <label><input id="remember" type="checkbox"/> Se souvenir de mon choix</label>
-            <div class="actions">
-              <button data-action="like">👍 J'aime</button>
-              <button data-action="dislike">👎 Pas pour moi</button>
-              <button data-action="ignore">Ignorer</button>
-            </div>
-          </div>
-        </div>`;
+      this.clearModal();
 
-      modal.querySelectorAll('button').forEach((btn) => {
+      const backdrop = createElement('div', { className: 'backdrop' });
+      const panel = createElement('div', { className: 'panel' });
+      const title = createElement('h3', { text: `Chaîne détectée : ${channelName}` });
+      const description = createElement('p', { text: 'Que voulez-vous faire pour cette vidéo ?' });
+
+      const rememberLabel = createElement('label');
+      const rememberCheckbox = createElement('input', { attrs: { id: 'remember', type: 'checkbox' } });
+      rememberLabel.append(rememberCheckbox, document.createTextNode(' Se souvenir de mon choix'));
+
+      const actions = createElement('div', { className: 'actions' });
+      const makeButton = (action, label) => {
+        const btn = createElement('button', { text: label, attrs: { 'data-action': action, type: 'button' } });
         btn.addEventListener('click', () => {
-          const remember = modal.querySelector('#remember').checked;
-          resolve({ action: btn.dataset.action, remember });
-          modal.innerHTML = '';
+          resolve({ action, remember: rememberCheckbox.checked });
+          this.clearModal();
         });
-      });
+        return btn;
+      };
 
-      setTimeout(() => {
-        if (!modal.innerHTML) return;
+      actions.append(
+        makeButton('like', "👍 J'aime"),
+        makeButton('dislike', '👎 Pas pour moi'),
+        makeButton('ignore', 'Ignorer')
+      );
+
+      panel.append(title, description, rememberLabel, actions);
+      backdrop.appendChild(panel);
+      this.modal.appendChild(backdrop);
+
+      window.setTimeout(() => {
+        if (!this.modal.hasChildNodes()) return;
         resolve({ action: 'ignore', remember: false });
-        modal.innerHTML = '';
+        this.clearModal();
       }, 30000);
     });
   }
 
   showCommentPicker(comments) {
     return new Promise((resolve) => {
-      const modal = this.shadow.getElementById('modal');
-      modal.innerHTML = `
-        <div class="backdrop"><div class="panel"><h3>💬 Suggestions IA</h3>
-          <select id="pick">${comments.map((c, i) => `<option value="${i}">${c.replace(/"/g, '&quot;')}</option>`).join('')}</select>
-          <textarea id="comment"></textarea>
-          <input id="extra" placeholder="Consignes supplémentaires"/>
-          <div class="actions">
-            <button data-action="publish">Publier</button>
-            <button data-action="regen">Régénérer 🔄</button>
-            <button data-action="cancel">Annuler</button>
-          </div>
-        </div></div>`;
+      this.clearModal();
 
-      const pick = modal.querySelector('#pick');
-      const text = modal.querySelector('#comment');
-      text.value = comments[0] || '';
-      pick.addEventListener('change', () => (text.value = comments[Number(pick.value)] || ''));
+      const backdrop = createElement('div', { className: 'backdrop' });
+      const panel = createElement('div', { className: 'panel' });
+      panel.appendChild(createElement('h3', { text: '💬 Suggestions IA' }));
 
-      modal.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          resolve({ action: btn.dataset.action, text: text.value, extraInstructions: modal.querySelector('#extra').value });
-          if (btn.dataset.action !== 'regen') modal.innerHTML = '';
-        });
+      const pick = createElement('select', { attrs: { id: 'pick' } });
+      comments.forEach((comment, index) => {
+        const option = createElement('option', { text: comment, attrs: { value: index } });
+        pick.appendChild(option);
       });
+
+      const text = createElement('textarea', { attrs: { id: 'comment' } });
+      text.value = comments[0] || '';
+      pick.addEventListener('change', () => {
+        text.value = comments[Number(pick.value)] || '';
+      });
+
+      const extra = createElement('input', {
+        attrs: { id: 'extra', placeholder: 'Consignes supplémentaires', type: 'text' }
+      });
+
+      const actions = createElement('div', { className: 'actions' });
+      const makeButton = (action, label) => {
+        const btn = createElement('button', { text: label, attrs: { 'data-action': action, type: 'button' } });
+        btn.addEventListener('click', () => {
+          resolve({ action, text: text.value, extraInstructions: extra.value });
+          if (action !== 'regen') this.clearModal();
+        });
+        return btn;
+      };
+
+      actions.append(
+        makeButton('publish', 'Publier'),
+        makeButton('regen', 'Régénérer 🔄'),
+        makeButton('cancel', 'Annuler')
+      );
+
+      panel.append(pick, text, extra, actions);
+      backdrop.appendChild(panel);
+      this.modal.appendChild(backdrop);
     });
   }
 }
