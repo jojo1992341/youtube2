@@ -6,6 +6,10 @@ import { createSpaDetector } from './spa-detector.js';
 import { dislikeVideo, likeVideo, publishComment } from './youtube-actions.js';
 import { UIOverlayFacade } from '../ui/overlay-facade.js';
 
+if (!globalThis.chrome?.runtime?.onMessage) {
+  console.error('[YT-ALP] chrome.runtime.onMessage indisponible dans content/main.js');
+}
+
 const ui = new UIOverlayFacade();
 const processed = new Set();
 let processing = false;
